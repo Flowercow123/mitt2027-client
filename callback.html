@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <title>Mitt 2027 AI</title>
+</head>
+<body>
+  <p id="status">Ansluter till Mitt 2027 AI...</p>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const state = p.get("state");
+    const code = p.get("code");
+    const error = p.get("error");
+
+    if (state && (code || error)) {
+      const url = new URL("https://script.google.com/macros/d/1vSUYCXVa2_0Wkp8pxgM3rKtZhXBW_GlCDIL0jrdIf43_FC8vDl9EOyMk/usercallback");
+      url.searchParams.set("state", state);
+
+      if (code) {
+        url.searchParams.set("code", code);
+      } else {
+        url.searchParams.set("error", error);
+      }
+
+      history.replaceState(null, "", location.pathname);
+      location.replace(url.href);
+    } else {
+      document.getElementById("status").textContent =
+        "Ingen aktiv inloggning.";
+    }
+  </script>
+</body>
+</html
