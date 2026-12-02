@@ -1,0 +1,13 @@
+{
+  "client_id": "https://flowercow123.github.io/mitt2027-client/client-v2.json",
+  "client_name": "Mitt 2027 AI",
+  "redirect_uris": [
+    "https://flowercow123.github.io/mitt2027-client/callback.html"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}
